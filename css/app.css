@@ -135,3 +135,19 @@ nav button { font-size: 11px; padding: 8px 3px; margin: 0; min-width: 0; min-hei
   .line { gap: 5px; }
   nav button { font-size: 10px; padding: 6px 1px; }
 }
+
+/* Векторные иллюстрации */
+.fig { display: block; width: 100%; height: auto; }
+.fig-wrap { max-width: 220px; margin: 8px 0; padding: 8px; background: var(--field); border: 1px solid var(--border); border-radius: 12px; }
+.fig .skin { stroke: #e2c3a4; }
+.fig .skin.back { stroke: #c4a283; }
+.fig .pants { stroke: #26343d; }
+.fig .shirt { fill: #2bb592; stroke: #2bb592; stroke-width: 4; }
+.fig .head { fill: #e2c3a4; }
+.fig .hair { fill: #2d2622; }
+.fig .shoe { fill: #f4f7f8; }
+.fig .eq { fill: #7d8d97; }
+.fig .eq2 { fill: #3c4b55; }
+.fig .floor { stroke: var(--border); stroke-width: 3; stroke-linecap: round; }
+.fig .logo { fill: #fff; font: 700 12px system-ui, sans-serif; }
+.coach-banner .fig { width: 64px; flex: 0 0 64px; margin-left: 8px; }
