@@ -89,16 +89,18 @@ nav {
 nav button { font-size: 11px; padding: 8px 3px; margin: 0; min-width: 0; min-height: 48px; }
 @media (min-width: 900px) { nav { max-width: 900px; margin: auto; } }
 
-/* Баннер тренера */
+/* Баннер тренера (оригинальная картинка) */
 .coach-banner {
-  display: flex; align-items: center; gap: 10px; margin: 12px 0 18px; padding: 0 14px 0 2px;
-  overflow: hidden; min-height: 116px; border: 1px solid #317c73; border-radius: 18px;
+  display: flex; align-items: center; gap: 12px; margin: 12px 0 18px; padding: 0 14px 0 2px;
+  overflow: hidden; min-height: 195px; border: 1px solid #317c73; border-radius: 18px;
   background: linear-gradient(135deg, #073236, #0a1925); color: #fff;
 }
 .coach-banner > * { min-width: 0; }
-.coach-banner img { flex: 0 0 auto; width: 57px; height: 116px; max-height: none; max-width: 35%; object-fit: contain; object-position: top; border-radius: 0; }
-.coach-banner h2 { font-size: 16px; line-height: 1.2; margin: 8px 0; }
+.coach-banner img { flex: 0 0 auto; width: 88px; height: 195px; max-height: none; max-width: 35%; object-fit: contain; object-position: top; border-radius: 0; }
+.coach-banner b { color: #91efdb; font-size: 12px; letter-spacing: 2px; }
+.coach-banner h2 { font-size: 19px; line-height: 1.2; margin: 8px 0; }
 .coach-banner p { font-size: 13px; line-height: 1.35; color: #c3ddda; }
+@media (min-width: 580px) { .coach-banner { min-height: 240px; } .coach-banner img { width: 110px; height: 240px; } }
 
 /* Подходы */
 .set-group { padding: 12px; }
@@ -141,8 +143,8 @@ nav button { font-size: 11px; padding: 8px 3px; margin: 0; min-width: 0; min-hei
 .fig-wrap { max-width: 220px; margin: 8px 0; padding: 8px; background: var(--field); border: 1px solid var(--border); border-radius: 12px; }
 .fig .skin { stroke: #e2c3a4; }
 .fig .skin.back { stroke: #c4a283; }
-.fig .pants { stroke: #26343d; }
-.fig .shirt { fill: #2bb592; stroke: #2bb592; stroke-width: 4; }
+.fig .pants { stroke: #1c1f23; }
+.fig .shirt { fill: #c8232c; stroke: #c8232c; stroke-width: 4; }
 .fig .head { fill: #e2c3a4; }
 .fig .hair { fill: #2d2622; }
 .fig .shoe { fill: #f4f7f8; }
@@ -150,4 +152,3 @@ nav button { font-size: 11px; padding: 8px 3px; margin: 0; min-width: 0; min-hei
 .fig .eq2 { fill: #3c4b55; }
 .fig .floor { stroke: var(--border); stroke-width: 3; stroke-linecap: round; }
 .fig .logo { fill: #fff; font: 700 12px system-ui, sans-serif; }
-.coach-banner .fig { width: 64px; flex: 0 0 64px; margin-left: 8px; }
