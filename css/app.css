@@ -209,3 +209,31 @@ details.mini summary { min-height: 36px; font-size: 14px; color: var(--muted); }
 .mach .a { stroke: #66757f; stroke-width: 8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 :root[data-theme=light] .mach .d { fill: #3c4b55; }
 .machine details.mini button.small { display: block; margin: 6px 0; }
+
+/* Уровни */
+.coach-banner { border-color: var(--lv, #317c73); }
+.coach-img { position: relative; flex: 0 0 88px; width: 88px; align-self: stretch; display: flex; align-items: center; }
+.coach-img img { max-width: none !important; }
+@media (min-width: 580px) { .coach-img { flex-basis: 110px; width: 110px; } }
+.lv-chip { position: absolute; left: 6px; bottom: 8px; background: var(--lv); color: #10171c; font: 800 11px system-ui, sans-serif; padding: 2px 8px; border-radius: 999px; }
+.level .lv-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.lv-badge { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 800 22px system-ui, sans-serif; color: #10171c; background: var(--lv); box-shadow: 0 0 18px color-mix(in srgb, var(--lv) 55%, transparent); }
+.level b { display: block; font-size: 21px; line-height: 1.2; color: var(--lv); }
+.level small { display: block; }
+.level button.small { margin-top: 10px; }
+.lv-streak { text-align: center; font-weight: 800; font-size: 22px; }
+.lv-streak small { font-weight: 400; font-size: 11px; color: var(--muted); }
+.levelup { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; align-content: center; gap: 6px; padding: 24px; background: rgba(5, 12, 16, .9); color: #fff; text-align: center; animation: pop .45s ease-out; }
+.levelup img { height: 260px; max-height: none; border-radius: 0; filter: drop-shadow(0 0 26px var(--lv)); }
+.levelup small { letter-spacing: 2px; color: #c3ddda; font-weight: 700; }
+.levelup b { font-size: 36px; color: var(--lv); }
+.levelup button { min-width: 200px; }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } }
+/* Голосовой тренер */
+.voice-btn { margin: 4px 0 10px; }
+.voice-btn.on { border-color: var(--accent); color: var(--accent); }
+/* Карточка для сторис */
+.share-preview { position: fixed; inset: 0; z-index: 30; background: rgba(5, 12, 16, .94); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); }
+.share-preview img { max-height: 62vh; max-width: 100%; border-radius: 14px; }
+.share-preview button, .share-preview .dl { width: min(340px, 100%); margin: 0; text-align: center; }
+.share-preview .dl { display: block; padding: 10px; border-radius: 9px; border: 1px solid var(--line); text-decoration: none; }
