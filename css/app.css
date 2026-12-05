@@ -1,0 +1,137 @@
+/* AV Fit Pro — стили. Тема: тёмная, светлая или как на телефоне (data-theme на <html>). */
+:root {
+  color-scheme: dark;
+  --bg: #0d141b; --panel: #19252e; --field: #142029; --fg: #f1f5f9; --muted: #94a3b8;
+  --accent: #a4e4c5; --onaccent: #10291f; --border: #465665; --warn: #ffd39b;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f1f5f9; --panel: #fff; --field: #f8fafc; --fg: #17252e; --muted: #526477;
+  --accent: #247a55; --onaccent: #fff; --border: #b5c2cd; --warn: #8a5a12;
+}
+@media (prefers-color-scheme: light) {
+  :root[data-theme=auto] {
+    color-scheme: light;
+    --bg: #f1f5f9; --panel: #fff; --field: #f8fafc; --fg: #17252e; --muted: #526477;
+    --accent: #247a55; --onaccent: #fff; --border: #b5c2cd; --warn: #8a5a12;
+  }
+}
+
+/* База */
+* { box-sizing: border-box; }
+html { max-width: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; max-width: 900px;
+  padding: max(16px, env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom));
+  background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, sans-serif;
+}
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 21px; }
+small, .muted { color: var(--muted); }
+a { color: var(--accent); }
+hr { border: 0; border-top: 1px solid var(--border); }
+img { max-width: 100%; max-height: 220px; border-radius: 10px; }
+table, pre { display: block; max-width: 100%; overflow-x: auto; }
+.warn { color: var(--warn); }
+.ok { color: var(--accent); }
+
+/* Карточки */
+section, article {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px; margin: 12px 0; min-width: 0; overflow-wrap: anywhere;
+}
+details { margin: 10px 0; }
+summary { cursor: pointer; min-height: 44px; padding: 7px 0; display: list-item; }
+.notice { border-color: #c98f3d; }
+.notice b { color: var(--warn); }
+.hint {
+  background: var(--field); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 12px; margin: 8px 0; font-size: 14px;
+}
+
+/* Поля и кнопки (не меньше 44 px для пальца) */
+button, input, select, textarea {
+  font: inherit; color: var(--fg); background: var(--field);
+  border: 1px solid var(--border); border-radius: 9px; padding: 10px; max-width: 100%;
+}
+input, select, textarea { display: block; width: 100%; min-width: 0; margin: 5px 0; font-size: 16px; }
+input[type=date] { -webkit-appearance: none; appearance: none; text-align: center; }
+input[type=checkbox] { display: inline-block; width: 22px; height: 22px; margin: 0; }
+textarea { min-height: 70px; }
+label { display: block; margin: 8px 0; }
+label.check { display: flex; align-items: center; gap: 10px; }
+button { cursor: pointer; margin: 3px; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+button.primary, button.active { background: var(--accent); color: var(--onaccent); font-weight: 700; }
+button:disabled { opacity: .55; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { button { transition: background-color .15s, color .15s; } }
+
+/* Раскладки */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(125px, 100%), 1fr)); gap: 8px; }
+.metric { background: var(--field); border-radius: 12px; padding: 12px; min-width: 0; }
+.metric b { display: block; font-size: 26px; }
+.line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.line > * { flex: 1; min-width: 0; }
+.line > button { margin-inline: 0; }
+.plan-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.plan-btns button { margin: 0; }
+.plan-btns button.done { border-color: var(--accent); }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.days button { padding: 8px 2px; margin: 0; min-width: 0; font-size: clamp(11px, 3.5vw, 16px); }
+
+/* Нижнее меню */
+nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 5;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+  padding: 8px max(8px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  background: var(--field); border-top: 1px solid var(--border);
+}
+nav button { font-size: 11px; padding: 8px 3px; margin: 0; min-width: 0; min-height: 48px; }
+@media (min-width: 900px) { nav { max-width: 900px; margin: auto; } }
+
+/* Баннер тренера */
+.coach-banner {
+  display: flex; align-items: center; gap: 10px; margin: 12px 0 18px; padding: 0 14px 0 2px;
+  overflow: hidden; min-height: 116px; border: 1px solid #317c73; border-radius: 18px;
+  background: linear-gradient(135deg, #073236, #0a1925); color: #fff;
+}
+.coach-banner > * { min-width: 0; }
+.coach-banner img { flex: 0 0 auto; width: 57px; height: 116px; max-height: none; max-width: 35%; object-fit: contain; object-position: top; border-radius: 0; }
+.coach-banner h2 { font-size: 16px; line-height: 1.2; margin: 8px 0; }
+.coach-banner p { font-size: 13px; line-height: 1.35; color: #c3ddda; }
+
+/* Подходы */
+.set-group { padding: 12px; }
+.set-group header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.set-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--border); padding: 6px 0; margin-top: 6px; }
+.set-row span { flex: 1 1 150px; }
+.set-row button { min-height: 40px; padding: 6px 12px; }
+.chip { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+
+/* Таймер отдыха */
+.timer { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); align-items: center; gap: 5px; margin: 10px 0; }
+.timer b { font-size: 26px; min-width: 84px; font-variant-numeric: tabular-nums; }
+.timer button { margin: 0; padding: 8px 2px; }
+.timer b.done { color: var(--accent); animation: pulse 1s ease-in-out 3; }
+.flash {
+  position: fixed; inset: 0; z-index: 20; display: grid; place-items: center;
+  background: var(--accent); color: var(--onaccent); font: 700 30px/1.2 system-ui, sans-serif;
+  pointer-events: none; animation: flash 2.3s ease-out forwards;
+}
+@keyframes flash { 0%, 55% { opacity: .95; } 100% { opacity: 0; } }
+@keyframes pulse { 50% { transform: scale(1.15); } }
+
+/* Графики */
+.bar { height: 9px; background: var(--accent); border-radius: 8px; }
+.chart-row { margin: 12px 0; }
+.chart-row p { margin: 0 0 4px; }
+.chart { width: 100%; height: auto; display: block; margin: 6px 0; }
+.chart text { fill: var(--muted); font-size: 11px; font-family: system-ui, sans-serif; }
+
+/* Узкие экраны (iPhone SE, mini) */
+@media (max-width: 380px) {
+  body { padding-inline: 10px; }
+  section, article { padding: 12px; }
+  .line { gap: 5px; }
+  nav button { font-size: 10px; padding: 6px 1px; }
+}
