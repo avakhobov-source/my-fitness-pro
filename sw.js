@@ -1,5 +1,5 @@
 // AV Fit Pro — офлайн-режим. При каждом релизе меняйте VERSION.
-const VERSION = '6.5';
+const VERSION = '6.6';
 const CACHE = 'fitness-av-' + VERSION;
 const FILES = ['./', './index.html', './manifest.json',
   './css/app.css?v=' + VERSION, './js/data.js?v=' + VERSION, './js/app.js?v=' + VERSION,

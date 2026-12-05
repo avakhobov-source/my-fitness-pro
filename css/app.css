@@ -195,3 +195,15 @@ details.mini summary { min-height: 36px; font-size: 14px; color: var(--muted); }
 .fig .eq2 { fill: #3c4b55; }
 .fig .floor { stroke: var(--border); stroke-width: 3; stroke-linecap: round; }
 .fig .logo { fill: #fff; font: 700 12px system-ui, sans-serif; }
+
+/* Мой зал: схема вместо фото */
+.machine { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: start; }
+.machine p { margin: 4px 0; }
+.mach-box { width: 104px; aspect-ratio: 1; background: var(--field); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; place-items: center; }
+.mach-box img { width: 100%; height: 100%; max-height: none; object-fit: cover; border-radius: 0; }
+.mach { width: 100%; height: 100%; }
+.mach .f { fill: #4a5a64; } .mach .d { fill: #26343d; } .mach .p { fill: #c8232c; } .mach .s { fill: #8796a0; }
+.mach .l { stroke: #4a5a64; stroke-width: 2; } .mach .c { stroke: #b7c3ca; stroke-width: 2.5; fill: none; }
+.mach .a { stroke: #66757f; stroke-width: 8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+:root[data-theme=light] .mach .d { fill: #3c4b55; }
+.machine details.mini button.small { display: block; margin: 6px 0; }
