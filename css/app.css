@@ -237,3 +237,41 @@ details.mini summary { min-height: 36px; font-size: 14px; color: var(--muted); }
 .share-preview img { max-height: 62vh; max-width: 100%; border-radius: 14px; }
 .share-preview button, .share-preview .dl { width: min(340px, 100%); margin: 0; text-align: center; }
 .share-preview .dl { display: block; padding: 10px; border-radius: 9px; border: 1px solid var(--line); text-decoration: none; }
+
+/* Программы */
+.prog { margin: 10px 0; }
+.prog.cur { border: 1px solid var(--brand); border-radius: 14px; padding: 12px; }
+.prog p { margin: 6px 0; }
+/* Полноэкранные окна: тест и викторина */
+.ov { position: fixed; inset: 0; z-index: 40; overflow-y: auto; display: flex; justify-content: center; background: radial-gradient(circle at 30% 0%, #0c3a3e, #070d12 70%); color: #fff; padding: max(20px, env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); animation: pop .3s ease-out; }
+.ov-box { width: min(520px, 100%); margin: auto 0; }
+.ov-box h2 { font-size: 25px; line-height: 1.25; margin: 14px 0 12px; }
+.ov-box small { color: #91efdb; letter-spacing: 1.5px; font-weight: 700; }
+.ov-box p { color: #c3ddda; }
+.ov-top { display: flex; gap: 14px; align-items: center; }
+.ov-top img { height: 96px; max-height: none; border-radius: 0; }
+.ov-top p { margin: 6px 0 0; font-size: 14px; }
+.dots { display: flex; gap: 6px; margin-top: 8px; }
+.dots i { width: 30px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .18); }
+.dots i.on { background: var(--brand); }
+button.ans { display: block; width: 100%; text-align: left; margin: 9px 0; padding: 15px 16px; font-size: 17px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); color: #fff; border-radius: 14px; box-shadow: none; }
+button.ans:disabled { opacity: 1; }
+button.ans.right { background: rgba(101, 223, 198, .2); border-color: #65dfc6; }
+button.ans.wrong { background: rgba(214, 47, 56, .25); border-color: #ff4d57; }
+button.ans.dim { opacity: .45; }
+.expl { background: rgba(255, 255, 255, .07); border-radius: 12px; padding: 12px 14px; }
+.ov-nav { display: flex; justify-content: space-between; margin-top: 10px; }
+button.ghost { background: transparent; border: 0; color: #9fb0ba; box-shadow: none; }
+.center { text-align: center; }
+.ov-hero { height: 190px; max-height: none; display: block; margin: 0 auto 6px; border-radius: 0; }
+.res-card { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 18px; padding: 16px; margin: 12px 0 16px; }
+.res-card b { display: block; font-size: 28px; color: #fff; }
+.res-card span { color: #91efdb; font-weight: 700; }
+.ov .primary.wide, .ov button.wide { margin: 8px 0; }
+.ov button.wide:not(.primary) { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .2); }
+/* Карточка викторины */
+.quiz-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.quiz-card b { display: block; font-size: 17px; }
+.quiz-card small { display: block; }
+.quiz-card button { flex: 0 0 auto; }
+.big-ok { font-size: 30px; font-weight: 800; color: var(--accent); }

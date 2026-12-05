@@ -1,9 +1,9 @@
 // AV Fit Pro — офлайн-режим. При каждом релизе меняйте VERSION.
-const VERSION = '6.8';
+const VERSION = '6.9';
 const CACHE = 'fitness-av-' + VERSION;
 const FILES = ['./', './index.html', './manifest.json',
   './css/app.css?v=' + VERSION, './js/data.js?v=' + VERSION, './js/app.js?v=' + VERSION,
-  './assets/av-trainer.jpg?v=6.8', './assets/av-icon.svg', './assets/av-icon-180.png', './assets/av-icon-192.png', './assets/av-icon-512.png'];
+  './assets/av-trainer.jpg?v=6.9', './assets/av-icon.svg', './assets/av-icon-180.png', './assets/av-icon-192.png', './assets/av-icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)
