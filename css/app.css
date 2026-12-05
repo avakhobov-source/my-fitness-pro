@@ -3,17 +3,20 @@
   color-scheme: dark;
   --bg: #0d141b; --panel: #19252e; --field: #142029; --fg: #f1f5f9; --muted: #94a3b8;
   --accent: #a4e4c5; --onaccent: #10291f; --border: #465665; --warn: #ffd39b;
+  --brand: #d62f38; --onbrand: #fff; --line: rgba(148, 163, 184, .16);
 }
 :root[data-theme=light] {
   color-scheme: light;
   --bg: #f1f5f9; --panel: #fff; --field: #f8fafc; --fg: #17252e; --muted: #526477;
   --accent: #247a55; --onaccent: #fff; --border: #b5c2cd; --warn: #8a5a12;
+  --brand: #c42530; --onbrand: #fff; --line: rgba(23, 37, 46, .1);
 }
 @media (prefers-color-scheme: light) {
   :root[data-theme=auto] {
     color-scheme: light;
     --bg: #f1f5f9; --panel: #fff; --field: #f8fafc; --fg: #17252e; --muted: #526477;
     --accent: #247a55; --onaccent: #fff; --border: #b5c2cd; --warn: #8a5a12;
+  --brand: #c42530; --onbrand: #fff; --line: rgba(23, 37, 46, .1);
   }
 }
 
@@ -37,7 +40,7 @@ table, pre { display: block; max-width: 100%; overflow-x: auto; }
 
 /* Карточки */
 section, article {
-  background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px;
   padding: 16px; margin: 12px 0; min-width: 0; overflow-wrap: anywhere;
 }
 details { margin: 10px 0; }
@@ -61,9 +64,14 @@ textarea { min-height: 70px; }
 label { display: block; margin: 8px 0; }
 label.check { display: flex; align-items: center; gap: 10px; }
 button { cursor: pointer; margin: 3px; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
-button.primary, button.active { background: var(--accent); color: var(--onaccent); font-weight: 700; }
+button { border-color: var(--line); }
+button.primary, button.active { background: var(--brand); border-color: var(--brand); color: var(--onbrand); font-weight: 700; }
+button.primary { box-shadow: 0 6px 18px rgba(214, 47, 56, .28); }
+button.wide { display: block; width: 100%; margin: 10px 0; }
+button.small { min-height: 34px; padding: 4px 12px; font-size: 14px; margin: 0; }
+button.icon { min-height: 36px; min-width: 36px; padding: 4px; background: transparent; color: var(--muted); }
 button:disabled { opacity: .55; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) { button { transition: background-color .15s, color .15s; } }
 
 /* Раскладки */
@@ -79,15 +87,50 @@ button:disabled { opacity: .55; }
 .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
 .days button { padding: 8px 2px; margin: 0; min-width: 0; font-size: clamp(11px, 3.5vw, 16px); }
 
-/* Нижнее меню */
+/* Нижнее меню: иконки + подписи, активная вкладка красная */
 nav {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 5;
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
-  padding: 8px max(8px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
-  background: var(--field); border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px;
+  padding: 6px max(6px, env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--panel) 92%, transparent); border-top: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
-nav button { font-size: 11px; padding: 8px 3px; margin: 0; min-width: 0; min-height: 48px; }
+nav button {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 11px; padding: 6px 2px; margin: 0; min-width: 0; min-height: 52px;
+  background: transparent; border: 0; color: var(--muted); box-shadow: none;
+}
+nav button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+nav button.active { background: transparent; color: var(--brand); }
 @media (min-width: 900px) { nav { max-width: 900px; margin: auto; } }
+
+/* Переключатели разделов */
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; margin: 8px 0 12px; background: var(--field); border-radius: 14px; }
+.seg button { margin: 0; min-height: 40px; padding: 6px 2px; border: 0; background: transparent; box-shadow: none; white-space: nowrap; overflow-wrap: normal; font-size: 15px; }
+.seg button.active { background: var(--brand); }
+
+/* Карточки прогресса на главной */
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 12px 0; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; min-width: 0; }
+.stat b { display: block; font-size: 24px; line-height: 1.2; margin: 2px 0; }
+.stat small { display: block; font-size: 12px; overflow-wrap: anywhere; }
+.meter { height: 6px; background: var(--line); border-radius: 6px; margin-top: 8px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
+
+/* Календарь */
+.cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cal-head h2 { margin: 0 0 8px; }
+.cal { display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; align-items: center; gap: 4px; }
+.cal .arrow { margin: 0; padding: 0; min-height: 56px; background: transparent; border: 0; font-size: 26px; color: var(--muted); }
+.days button { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 6px 0; line-height: 1.2; border-color: transparent; }
+.days button small { font-size: 11px; color: inherit; opacity: .75; }
+.days button b { font-size: 17px; }
+.days button i { font-style: normal; font-size: 12px; min-height: 14px; color: var(--muted); }
+.days button.done i { color: var(--accent); font-weight: 700; }
+.days button.active i { color: var(--onbrand); }
+.days button.today:not(.active) { border-color: var(--brand); }
+details.mini summary { min-height: 36px; font-size: 14px; color: var(--muted); }
+.list { margin-top: 8px; }
 
 /* Баннер тренера (оригинальная картинка) */
 .coach-banner {
